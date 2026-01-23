@@ -23,7 +23,7 @@ namespace CSE2522_Assignment02.Tests
             string rawText = alertsPage.ReadAlertText();
             string normalizedText = rawText.Replace("\r\n", " ").Replace("\n", " ");
 
-            Assert.That(normalizedText, Does.Contain("Today is a working day"));
+            Assert.That(normalizedText, Does.Contain("Today is a working day or less likely a holiday"));
             alertsPage.AcceptAlertPopup();
         }
 
@@ -36,7 +36,7 @@ namespace CSE2522_Assignment02.Tests
             Assert.That(alertsPage.IsAlertPopupDisplayed(), Is.True, "Confirm popup didn't appear");
             
             string rawText = alertsPage.ReadAlertText();
-            Assert.That(rawText, Does.Contain("Do you agree"), "First alert text mismatch");
+            Assert.That(rawText, Does.Contain("Today is Friday.Do you agree?"), "First alert text mismatch");
 
             if (acceptFirstAlert)
             {

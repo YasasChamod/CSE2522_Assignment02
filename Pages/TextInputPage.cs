@@ -6,7 +6,6 @@ namespace CSE2522_Assignment02.Pages
     {
         private IWebDriver driver;
 
-        // 1. Locators (The IDs from the website)
         private By textInputBox = By.Id("newButtonName");
         private By updateButton = By.Id("updatingButton");
 
@@ -15,7 +14,6 @@ namespace CSE2522_Assignment02.Pages
             this.driver = driver;
         }
 
-        // 2. Actions
         public void GoTo()
         {
             driver.Navigate().GoToUrl("http://uitestingplayground.com/textinput");
@@ -35,10 +33,15 @@ namespace CSE2522_Assignment02.Pages
         {
             return driver.FindElement(updateButton).Text;
         }
-        
+
         public bool IsInputBoxVisible()
         {
             return driver.FindElement(textInputBox).Displayed;
+        }
+
+        public bool IsButtonVisible()
+        {
+            return driver.FindElement(updateButton).Displayed;
         }
     }
 }

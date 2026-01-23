@@ -6,17 +6,17 @@ namespace CSE2522_Assignment02.Tests
     [TestFixture]
     public class TextInputTests : BaseTest
     {
-        [Test(Description = "TC001_1 Verification of the page")]
+        [Test]
         public void TC001_1_VerifyPageDisplay()
         {
             var page = new TextInputPage(driver);
             page.GoTo();
             
-            // FIX: Use 'Assert.That' instead of 'Assert.IsTrue'
             Assert.That(page.IsInputBoxVisible(), Is.True, "Text Input box should be visible");
+            Assert.That(page.IsButtonVisible(), Is.True, "Button should be visible on the page");
         }
 
-        [Test(Description = "TC001_2 Verification of button text change")]
+        [Test]
         public void TC001_2_VerifyButtonChange()
         {
             var page = new TextInputPage(driver);
@@ -27,7 +27,6 @@ namespace CSE2522_Assignment02.Tests
 
             string actualText = page.GetButtonText();
 
-            // FIX: Use 'Assert.That' with 'Is.EqualTo'
             Assert.That(actualText, Is.EqualTo("MyNewButton"), "Button text did not change to user input.");
         }
     }

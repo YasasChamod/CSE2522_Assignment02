@@ -15,10 +15,11 @@ namespace CSE2522_Assignment02.Tests
             Assert.That(page.IsButtonDisplayed(), Is.True, "Trigger button is not displayed.");
 
             page.TriggerClientSideLogic();
-            
-            // Wait for the slow action to finish
+            Assert.That(page.IsSpinnerDisplayed(), Is.True, "Loading indicator did not appear.");
+
             page.WaitForProcessToFinish();
 
+            Assert.That(page.IsSuccessBannerDisplayed(), Is.True, "Success banner did not appear.");
             Assert.That(page.GetSuccessMessage(), Is.EqualTo("Data calculated on the client side."));
         }
     }

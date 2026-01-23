@@ -12,11 +12,11 @@ namespace CSE2522_Assignment02.Pages
 
         private By triggerButton = By.Id("ajaxButton");
         private By successLabel = By.ClassName("bg-success");
+        private By spinner = By.Id("spinner");
 
         public ClientSideDelayPage(IWebDriver driver)
         {
             this.driver = driver;
-            // Wait up to 20 seconds because this test is specifically about delay
             this.wait = new WebDriverWait(driver, TimeSpan.FromSeconds(20));
         }
 
@@ -30,20 +30,36 @@ namespace CSE2522_Assignment02.Pages
             driver.FindElement(triggerButton).Click();
         }
 
+        public bool IsButtonDisplayed()
+        {
+            return driver.FindElement(triggerButton).Displayed;
+        }
+
+        public bool IsSpinnerDisplayed()
+        {
+            try
+            {
+                return driver.FindElement(spinner).Displayed;
+            }
+            catch (NoSuchElementException)
+            {
+                return false;
+            }
+        }
+
         public void WaitForProcessToFinish()
         {
-            // This pauses the code until the text actually appears on screen
             wait.Until(ExpectedConditions.ElementIsVisible(successLabel));
+        }
+
+        public bool IsSuccessBannerDisplayed()
+        {
+            return driver.FindElement(successLabel).Displayed;
         }
 
         public string GetSuccessMessage()
         {
             return driver.FindElement(successLabel).Text;
-        }
-
-        public bool IsButtonDisplayed()
-        {
-            return driver.FindElement(triggerButton).Displayed;
         }
     }
 }

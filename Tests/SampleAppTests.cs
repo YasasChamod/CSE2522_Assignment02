@@ -20,7 +20,6 @@ namespace CSE2522_Assignment02.Tests
             var page = new SampleAppPage(driver);
             page.GoTo();
             
-            // "pwd" is the correct password for this specific playground app
             page.Login("Yasas", "pwd"); 
 
             Assert.That(page.GetLoginStatus(), Is.EqualTo("Welcome, Yasas!"));

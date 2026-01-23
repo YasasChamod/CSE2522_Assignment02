@@ -6,7 +6,6 @@ namespace CSE2522_Assignment02.Pages
     {
         private IWebDriver driver;
 
-        // Locators
         private By userNameField = By.Name("UserName");
         private By passwordField = By.Name("Password");
         private By loginButton = By.Id("login");

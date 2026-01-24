@@ -10,36 +10,32 @@ namespace CSE2522_Assignment02.Pages
         private IWebDriver driver;
         private WebDriverWait wait;
 
-        private By alertBtn = By.Id("alertButton");
-        private By confirmBtn = By.Id("confirmButton");
-        private By promptBtn = By.Id("promptButton");
+        private By alertButton = By.Id("alertButton");
+        private By confirmButton = By.Id("confirmButton");
+        private By promptButton = By.Id("promptButton");
 
         public AlertsPage(IWebDriver driver)
         {
             this.driver = driver;
-            // FIX: Increased to 20 seconds to prevent "Popup didn't appear" errors
             this.wait = new WebDriverWait(driver, TimeSpan.FromSeconds(20));
         }
 
-        public void GoTo()
+        public void GoToPage()
         {
             driver.Navigate().GoToUrl("http://uitestingplayground.com/alerts");
         }
 
-        public void ClickAlertButton()
+        public void ClickAlertButton() => driver.FindElement(alertButton).Click();
+        public void ClickConfirmButton() => driver.FindElement(confirmButton).Click();
+        public void ClickPromptButton() => driver.FindElement(promptButton).Click();
+
+        public bool AreAllButtonsDisplayed()
         {
-            driver.FindElement(alertBtn).Click();
+            return driver.FindElement(alertButton).Displayed &&
+                   driver.FindElement(confirmButton).Displayed &&
+                   driver.FindElement(promptButton).Displayed;
         }
 
-        public void ClickConfirmButton()
-        {
-            driver.FindElement(confirmBtn).Click();
-        }
-
-        public void ClickPromptButton()
-        {
-            driver.FindElement(promptBtn).Click();
-        }
 
         public bool IsAlertPopupDisplayed()
         {
@@ -54,22 +50,22 @@ namespace CSE2522_Assignment02.Pages
             }
         }
 
-        public string ReadAlertText()
+        public string GetAlertText()
         {
             return driver.SwitchTo().Alert().Text;
         }
 
-        public void AcceptAlertPopup()
+        public void AcceptAlert()
         {
             driver.SwitchTo().Alert().Accept();
         }
 
-        public void DismissAlertPopup()
+        public void DismissAlert()
         {
             driver.SwitchTo().Alert().Dismiss();
         }
 
-        public void SendKeysToAlert(string text)
+        public void TypeInAlert(string text)
         {
             driver.SwitchTo().Alert().SendKeys(text);
         }
@@ -85,15 +81,8 @@ namespace CSE2522_Assignment02.Pages
             {
                 wait.Until(d =>
                 {
-                    try
-                    {
-                        d.SwitchTo().Alert();
-                        return false;
-                    }
-                    catch (NoAlertPresentException)
-                    {
-                        return true;
-                    }
+                    try { d.SwitchTo().Alert(); return false; }
+                    catch (NoAlertPresentException) { return true; }
                 });
             }
             catch (WebDriverTimeoutException) { }

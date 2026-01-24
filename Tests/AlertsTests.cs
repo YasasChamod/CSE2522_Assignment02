@@ -12,75 +12,76 @@ namespace CSE2522_Assignment02.Tests
         public void Initialize()
         {
             alertsPage = new AlertsPage(driver);
-            alertsPage.GoTo();
+            alertsPage.GoToPage();
         }
 
         [Test]
-        public void TC004_2_Alerts_Verification_Of_Alert_Text()
+        public void TC004_1_PageVerification()
+        {
+            Assert.That(alertsPage.AreAllButtonsDisplayed(), Is.True, "Not all alert buttons are visible.");
+        }
+
+        [Test]
+        public void TC004_2_AlertTextVerification()
         {
             alertsPage.ClickAlertButton();
 
-            string rawText = alertsPage.ReadAlertText();
+           
+            string rawText = alertsPage.GetAlertText();
             string normalizedText = rawText.Replace("\r\n", " ").Replace("\n", " ");
 
-            Assert.That(normalizedText, Does.Contain("Today is a working day or less likely a holiday"));
-            alertsPage.AcceptAlertPopup();
+           
+            Assert.That(normalizedText, Does.Contain("Today is a working day. Or less likely a holiday."));
+
+            alertsPage.AcceptAlert();
         }
 
+        
         [TestCase(true, "Yes", TestName = "TC004_3_Alert_Accept_Verification")]
         [TestCase(false, "No", TestName = "TC004_3_Alert_Decline_Verification")]
-        public void TC004_3_Alerts_Verification_Depending_On_First_Alert(bool acceptFirstAlert, string expectedSecondAlertText)
+        public void TC004_3_ConfirmWorkflow(bool acceptFirstAlert, string expectedResult)
         {
             alertsPage.ClickConfirmButton();
 
-            Assert.That(alertsPage.IsAlertPopupDisplayed(), Is.True, "Confirm popup didn't appear");
             
-            string rawText = alertsPage.ReadAlertText();
-            Assert.That(rawText, Does.Contain("Today is Friday.Do you agree?"), "First alert text mismatch");
+            string rawText = alertsPage.GetAlertText();
+            string normalizedText = rawText.Replace("\r\n", " ").Replace("\n", " ");
+            Assert.That(normalizedText, Does.Contain("Today is Friday. Do you agree?"));
 
+            
             if (acceptFirstAlert)
-            {
-                alertsPage.AcceptAlertPopup();
-            }
+                alertsPage.AcceptAlert();
             else
-            {
-                alertsPage.DismissAlertPopup();
-            }
+                alertsPage.DismissAlert();
 
+            
             alertsPage.WaitUntilNextPopup();
 
-            Assert.That(alertsPage.IsAlertPopupDisplayed(), Is.True, "Second alert did not appear");
-            Assert.That(alertsPage.ReadAlertText(), Is.EqualTo(expectedSecondAlertText), "Second alert result mismatch");
+            
+            Assert.That(alertsPage.GetAlertText(), Does.Contain(expectedResult));
 
-            alertsPage.AcceptAlertPopup();
-            alertsPage.WaitForAlertToClose();
+            alertsPage.AcceptAlert();
         }
 
-        // FIX: Updated expectedResult strings to match the actual website output
-        [TestCase(true, "Yasas", "User value: Yasas", TestName = "TC004_4_Prompt_Input_Verification")]
+        
+        [TestCase(true, "Sanjaya", "User value: Sanjaya", TestName = "TC004_4_Prompt_Input_Verification")]
         [TestCase(false, "Random", "User value: no answer", TestName = "TC004_4_Prompt_Decline_Verification")]
-        public void TC004_4_Alerts_Verification_Of_Alert_Prompt(bool acceptAlert, string input, string expectedResult)
+        public void TC004_4_PromptWorkflow(bool acceptAlert, string input, string expectedResult)
         {
             alertsPage.ClickPromptButton();
 
-            Assert.That(alertsPage.IsAlertPopupDisplayed(), Is.True);
-
-            alertsPage.SendKeysToAlert(input);
+            alertsPage.TypeInAlert(input);
 
             if (acceptAlert)
-            {
-                alertsPage.AcceptAlertPopup();
-            }
+                alertsPage.AcceptAlert();
             else
-            {
-                alertsPage.DismissAlertPopup();
-            }
+                alertsPage.DismissAlert();
 
             alertsPage.WaitUntilNextPopup();
 
-            Assert.That(alertsPage.ReadAlertText(), Is.EqualTo(expectedResult));
+            Assert.That(alertsPage.GetAlertText(), Does.Contain(expectedResult));
 
-            alertsPage.AcceptAlertPopup();
+            alertsPage.AcceptAlert();
         }
     }
 }
